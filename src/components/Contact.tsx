@@ -42,7 +42,7 @@ const Contact = () => {
         </h2>
         <p className="contact-subtext">
           Got a project, an idea, or just want to say hi? I'm open to
-          freelance work and collaborations — reach out and let's make
+          freelance work and collaborations, so reach out and let's make
           it happen.
         </p>
 

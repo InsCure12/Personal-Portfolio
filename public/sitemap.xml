@@ -32,18 +32,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://adipdev.my.id/#services</loc>
-    <lastmod>2026-04-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://adipdev.my.id/#testimonials</loc>
-    <lastmod>2026-04-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://adipdev.my.id/#contact</loc>
     <lastmod>2026-04-19</lastmod>
     <changefreq>yearly</changefreq>

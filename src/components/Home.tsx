@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Github, Linkedin, Mail, Instagram } from "lucide-react";
 import { motion } from "framer-motion";
+import { scrollToSection } from "@/lib/scroll";
 import ProfileCard from "./ProfileCard";
 import TextType from "./TextType";
 import profile from "../assets/img/IMG_3416.jpg";
@@ -62,7 +63,7 @@ const socialIcons = [
   },
 ];
 
-const Home = () => {
+const Home = ({ still }: { still: boolean }) => {
   return (
     <div className="min-h-screen flex items-center justify-center px-4 md:px-6 lg:px-8 pt-20 pb-20">
       <div className="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 xl:gap-20 items-center max-w-7xl w-full">
@@ -110,6 +111,7 @@ const Home = () => {
                   speed={100}
                   deleteSpeed={50}
                   delay={2000}
+                  still={still}
                   className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-light neon-text tracking-wider"
                 />
               </motion.h2>
@@ -166,12 +168,8 @@ const Home = () => {
           >
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button
-                className="bg-gradient-to-r from-cyan-500 to-green-500 hover:from-cyan-600 hover:to-green-600 text-white px-6 md:px-8 py-2.5 md:py-3 rounded-full font-semibold transition-all duration-300 shadow-lg hover:shadow-cyan-500/25 text-sm md:text-base w-full sm:w-auto"
-                onClick={() => {
-                  document.getElementById("portfolio")?.scrollIntoView({
-                    behavior: "smooth",
-                  });
-                }}
+                className="bg-gradient-to-r from-cyan-500 to-green-500 hover:from-cyan-600 hover:to-green-600 text-black h-11 px-6 md:px-8 rounded-full font-semibold transition-all duration-300 shadow-lg hover:shadow-cyan-500/25 text-sm md:text-base w-full sm:w-auto"
+                onClick={() => scrollToSection("portfolio")}
               >
                 View My Work
               </Button>
@@ -179,7 +177,7 @@ const Home = () => {
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button
                 variant="outline"
-                className="border-2 border-white/30 text-white hover:bg-white/10 px-6 md:px-8 py-2.5 md:py-3 rounded-full font-semibold transition-all duration-300 backdrop-blur-sm text-sm md:text-base w-full sm:w-auto"
+                className="border-2 border-white/30 text-white hover:bg-white/10 h-11 px-6 md:px-8 rounded-full font-semibold transition-all duration-300 backdrop-blur-sm text-sm md:text-base w-full sm:w-auto"
                 onClick={() => {
                   window.open("/CV-Adip.pdf", "_blank");
                 }}
@@ -206,12 +204,12 @@ const Home = () => {
               name="Putu Adip"
               title="FrontEnd Developer"
               handle="adipadiadip"
-              status="Online"
+              status=""
               contactText="Contact Me"
               avatarUrl={profile}
               miniAvatarUrl={profile}
               showUserInfo={true}
-              enableTilt={true}
+              enableTilt={!still}
               enableMobileTilt={true}
               behindGradient="linear-gradient(135deg, var(--neon-cyan), var(--neon-purple))"
               innerGradient="linear-gradient(135deg, var(--neon-green), var(--neon-cyan))"

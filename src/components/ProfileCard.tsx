@@ -258,8 +258,10 @@ const ProfileCardComponent = ({
             <img
               className="avatar"
               src={avatarUrl}
-              alt={`${name || 'User'} avatar`}
-              loading="lazy"
+              alt={`Portrait of ${name || 'User'}`}
+              width={374}
+              height={512}
+              fetchPriority="high"
               onError={e => {
                 const target = e.target;
                 target.style.display = 'none';
@@ -271,8 +273,9 @@ const ProfileCardComponent = ({
                   <div className="pc-mini-avatar">
                     <img
                       src={miniAvatarUrl || avatarUrl}
-                      alt={`${name || 'User'} mini avatar`}
-                      loading="lazy"
+                      alt=""
+                      width={48}
+                      height={48}
                       onError={e => {
                         const target = e.target;
                         target.style.opacity = '0.5';
@@ -282,7 +285,7 @@ const ProfileCardComponent = ({
                   </div>
                   <div className="pc-user-text">
                     <div className="pc-handle">@{handle}</div>
-                    <div className="pc-status">{status}</div>
+                    {status && <div className="pc-status">{status}</div>}
                   </div>
                 </div>
                 <button

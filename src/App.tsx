@@ -1,10 +1,9 @@
 import { lazy, Suspense, useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import Header from "./components/Header.tsx";
 import Footer from "./components/Footer.tsx";
 import Home from "./components/Home.tsx";
 import LineWaves from "./components/LineWaves.jsx";
-import GradualBlur from "./components/GradualBlur.jsx";
 import "./App.css";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
@@ -13,7 +12,6 @@ const About = lazy(() => import("./components/About.tsx"));
 const Skills = lazy(() => import("./components/Skills.tsx"));
 const Resume = lazy(() => import("./components/Resume.tsx"));
 const Portfolio = lazy(() => import("./components/Portfolio.tsx"));
-const Testimonials = lazy(() => import("./components/Testimonials.tsx"));
 const Contact = lazy(() => import("./components/Contact.tsx"));
 
 function App() {
@@ -25,6 +23,13 @@ function App() {
       ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
       : false,
   );
+
+  const [motionPaused, setMotionPaused] = useState(false);
+  const still = motionPaused || prefersReducedMotion;
+
+  useEffect(() => {
+    document.documentElement.dataset.motion = still ? "paused" : "running";
+  }, [still]);
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -44,6 +49,7 @@ function App() {
   }, []);
 
   return (
+    <MotionConfig reducedMotion="user">
     <section
       style={{ position: "relative", height: "100vh", overflow: "hidden", maxWidth: "100vw" }}
     >
@@ -68,21 +74,27 @@ function App() {
               rotation={-45}
               edgeFadeWidth={0}
               colorCycleSpeed={1}
-              brightness={0.1}
+              brightness={0.08}
               color1="#00d4ff"
               color2="#00ffaa"
               color3="#a855f7"
               enableMouseInteraction={!isMobile}
               mouseInfluence={2}
+              paused={motionPaused}
             />
           </div>
         )}
 
-        <Header />
+        <Header
+          motionPaused={motionPaused}
+          onToggleMotion={
+            prefersReducedMotion ? undefined : () => setMotionPaused((p) => !p)
+          }
+        />
 
-        <main className="relative" id="main-content" aria-label="Putu Adip — Frontend Developer Portfolio">
-          <section id="home" aria-label="Introduction — Putu Adip, Frontend Developer from Bali">
-            <Home />
+        <main className="relative" id="main-content" aria-label="Putu Adip, Frontend Developer Portfolio">
+          <section id="home" aria-label="Introduction: Putu Adip, Frontend Developer from Bali">
+            <Home still={still} />
           </section>
 
           <Suspense fallback={<div className="min-h-screen" />}>
@@ -102,10 +114,6 @@ function App() {
               <Resume />
             </section>
 
-            <section id="testimonials" aria-label="Client testimonials">
-              <Testimonials />
-            </section>
-
             <section id="contact" aria-label="Contact Putu Adip">
               <Contact />
             </section>
@@ -113,19 +121,10 @@ function App() {
           <Footer />
         </main>
       </motion.div>
-      <GradualBlur
-        target="parent"
-        position="bottom"
-        height="7rem"
-        strength={2}
-        divCount={5}
-        curve="bezier"
-        exponential={true}
-        opacity={1}
-      />
       <Analytics />
       <SpeedInsights />
     </section>
+    </MotionConfig>
   );
 }
 

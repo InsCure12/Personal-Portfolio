@@ -125,7 +125,8 @@ void main() {
   float bChannel = (pattern + lines * ridge) * (cos(blended.x + cycleT * 0.534) * 0.5 + 1.0);
 
   vec3 col = (rChannel * uColor1 + gChannel * uColor2 + bChannel * uColor3) * uBrightness;
-  float alpha = clamp(length(col), 0.0, 1.0);
+  // 0.16 keeps text drawn over the brightest line above 4.5:1
+  float alpha = clamp(length(col), 0.0, 0.16);
 
   gl_FragColor = vec4(col, alpha);
 }
@@ -144,9 +145,15 @@ export default function LineWaves({
   color2 = '#ffffff',
   color3 = '#ffffff',
   enableMouseInteraction = true,
-  mouseInfluence = 2.0
+  mouseInfluence = 2.0,
+  paused = false
 }) {
   const containerRef = useRef(null);
+  const pausedRef = useRef(paused);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -156,6 +163,9 @@ export default function LineWaves({
     gl.clearColor(0, 0, 0, 0);
 
     let program;
+    let needsFrame = true;
+    let elapsed = 0;
+    let lastTime = 0;
     let currentMouse = [0.5, 0.5];
     let targetMouse = [0.5, 0.5];
 
@@ -173,6 +183,7 @@ export default function LineWaves({
 
     function resize() {
       renderer.setSize(container.offsetWidth, container.offsetHeight);
+      needsFrame = true;
       if (program) {
         program.uniforms.uResolution.value = [gl.canvas.width, gl.canvas.height, gl.canvas.width / gl.canvas.height];
       }
@@ -217,7 +228,12 @@ export default function LineWaves({
 
     function update(time) {
       animationFrameId = requestAnimationFrame(update);
-      program.uniforms.uTime.value = time * 0.001;
+      const delta = lastTime ? time - lastTime : 0;
+      lastTime = time;
+      if (pausedRef.current && !needsFrame) return;
+      needsFrame = false;
+      if (!pausedRef.current) elapsed += delta;
+      program.uniforms.uTime.value = elapsed * 0.001;
 
       if (enableMouseInteraction) {
         currentMouse[0] += 0.05 * (targetMouse[0] - currentMouse[0]);

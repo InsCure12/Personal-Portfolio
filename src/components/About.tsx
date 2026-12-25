@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import GradientText from "./GradientText";
-import CountUp from "./CountUp";
+import { scrollToSection } from "@/lib/scroll";
 import "./About.css";
-import imgProfile from "../assets/img/img-3440.jpg";
+import imgProfile from "../assets/img/img-3440.webp";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -41,6 +41,8 @@ const About = () => {
               alt="Putu Adip"
               className="about-photo"
               loading="lazy"
+              width={760}
+              height={1041}
             />
             <div className="about-photo-border" />
             {/* Decorative arc elements */}
@@ -66,7 +68,7 @@ const About = () => {
           </h2>
 
           <p className="about-bio">
-            Hi, I&apos;m <strong>I Putu Mahadiputra Udayana</strong> &mdash; a
+            Hi, I&apos;m <strong>I Putu Mahadiputra Udayana</strong>, a
             Frontend Developer from Bali with 2+ years of hands-on experience
             building web applications that are fast, accessible, and a pleasure
             to use. I specialise in React &amp; TypeScript, and I care deeply
@@ -74,63 +76,11 @@ const About = () => {
             When I&apos;m not writing code, I&apos;m behind a camera.
           </p>
 
-          {/* Stats cards */}
-          <div className="about-stats-row">
-            <div className="about-stat-card">
-              <span className="about-stat-value">
-                <CountUp
-                  from={0}
-                  to={2}
-                  direction="up"
-                  duration={2}
-                  delay={0.4}
-                  className="count-up-text"
-                />
-                <span className="about-stat-suffix">+</span>
-              </span>
-              <span className="about-stat-label">Years Experience</span>
-            </div>
-
-            <div className="about-stat-card">
-              <span className="about-stat-value">
-                <CountUp
-                  from={0}
-                  to={20}
-                  direction="up"
-                  duration={2}
-                  delay={0.6}
-                  className="count-up-text"
-                />
-                <span className="about-stat-suffix">+</span>
-              </span>
-              <span className="about-stat-label">Projects finished</span>
-            </div>
-
-            <div className="about-stat-card">
-              <span className="about-stat-value">
-                <CountUp
-                  from={0}
-                  to={5}
-                  direction="up"
-                  duration={2}
-                  delay={0.8}
-                  className="count-up-text"
-                />
-                <span className="about-stat-suffix">+</span>
-              </span>
-              <span className="about-stat-label">Certifications</span>
-            </div>
-          </div>
-
           {/* CTA button */}
           <div className="about-actions">
             <button
               className="about-btn about-btn-primary"
-              onClick={() =>
-                document
-                  .getElementById("contact")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
+              onClick={() => scrollToSection("contact")}
             >
               Get In Touch
               <svg

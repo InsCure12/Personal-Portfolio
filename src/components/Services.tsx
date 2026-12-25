@@ -9,7 +9,7 @@ const services = [
     icon: Code,
     title: "Web Development",
     description:
-      "From landing pages to full-stack apps — I deliver responsive, performant products built with React, Next.js, and TypeScript that scale.",
+      "From landing pages to full-stack apps, I deliver responsive, performant products built with React, Next.js, and TypeScript that scale.",
     color: "var(--neon-cyan)",
   },
   {

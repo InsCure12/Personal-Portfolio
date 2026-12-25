@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { Pause, Play } from "lucide-react";
+import { scrollToSection } from "@/lib/scroll";
 import "./Header.css";
 
 const SECTIONS = [
@@ -7,7 +9,6 @@ const SECTIONS = [
   "skills",
   "portfolio",
   "resume",
-  "testimonials",
   "contact",
 ] as const;
 
@@ -17,11 +18,15 @@ const NAV_ITEMS = [
   { label: "Skills", href: "skills" },
   { label: "Portfolio", href: "portfolio" },
   { label: "Resume", href: "resume" },
-  { label: "Testimonials", href: "testimonials" },
   { label: "Contact", href: "contact" },
 ];
 
-const Header = () => {
+interface HeaderProps {
+  motionPaused: boolean;
+  onToggleMotion?: () => void;
+}
+
+const Header = ({ motionPaused, onToggleMotion }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -134,13 +139,10 @@ const Header = () => {
   }, [isMenuOpen]);
 
   const handleNavigation = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
     setActiveSection(sectionId);
     isManualScroll.current = true;
 
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    scrollToSection(sectionId);
 
     if (manualScrollTimer.current) clearTimeout(manualScrollTimer.current);
     manualScrollTimer.current = setTimeout(() => {
@@ -158,7 +160,7 @@ const Header = () => {
       </a>
 
       <header className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
-        {/* Floating pill — desktop */}
+        {/* Floating pill, desktop */}
         <nav ref={navRef} className="nav-pill" aria-label="Main navigation">
           <div ref={indicatorRef} className="nav-pill-indicator" />
           {NAV_ITEMS.map((item) => (
@@ -187,6 +189,21 @@ const Header = () => {
           <span className="hamburger-line" />
           <span className="hamburger-line" />
         </button>
+
+        {onToggleMotion && (
+          <button
+            type="button"
+            className="motion-toggle"
+            onClick={onToggleMotion}
+            aria-label={motionPaused ? "Play animations" : "Pause animations"}
+          >
+            {motionPaused ? (
+              <Play size={18} aria-hidden="true" />
+            ) : (
+              <Pause size={18} aria-hidden="true" />
+            )}
+          </button>
+        )}
 
         {/* Mobile drawer */}
         <div

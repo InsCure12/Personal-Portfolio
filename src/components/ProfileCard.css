@@ -356,6 +356,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   padding: 8px 16px;
+  min-height: 44px;
   font-size: 14px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.9);
@@ -504,7 +505,7 @@
 
   .pc-contact-btn {
     padding: 6px 12px;
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 
@@ -554,7 +555,7 @@
 
   .pc-contact-btn {
     padding: 5px 10px;
-    font-size: 10px;
+    font-size: 12px;
     border-radius: 50px;
   }
 }
@@ -597,7 +598,7 @@
 
   .pc-contact-btn {
     padding: 4px 8px;
-    font-size: 9px;
+    font-size: 12px;
     border-radius: 50px;
   }
 }

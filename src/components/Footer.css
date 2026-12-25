@@ -32,7 +32,7 @@
 
 .footer-tagline {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--text-secondary);
   margin: 0;
 }
 
@@ -47,6 +47,8 @@
   color: var(--text-secondary, #94a3b8);
   font-size: 0.9rem;
   cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0.25rem 0;
   transition: color 0.2s ease;
 }
@@ -69,11 +71,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--text-secondary);
   text-decoration: none;
   transition: color 0.2s ease, background 0.2s ease;
 }
@@ -99,7 +101,7 @@
 
 .footer-copyright {
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--text-secondary);
   margin: 0;
 }
 
@@ -109,9 +111,10 @@
   gap: 0.35rem;
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--text-secondary);
   font-size: 0.75rem;
   cursor: pointer;
+  min-height: 44px;
   padding: 0.25rem 0.5rem;
   transition: color 0.2s ease;
 }

@@ -60,7 +60,7 @@ type Category = (typeof categories)[number];
 const levelColors: Record<SkillLevel, string> = {
   Proficient: "var(--neon-cyan)",
   Experienced: "var(--neon-green)",
-  Familiar: "var(--neon-purple)",
+  Familiar: "#c084fc",
 };
 
 const containerVariants = {

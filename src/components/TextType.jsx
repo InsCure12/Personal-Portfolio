@@ -28,6 +28,7 @@ const TextType = ({
   onSentenceComplete,
   startOnVisible = false,
   reverseMode = false,
+  still = false,
   ...props
 }) => {
   const [displayedText, setDisplayedText] = useState("");
@@ -73,7 +74,7 @@ const TextType = ({
   }, [startOnVisible]);
 
   useEffect(() => {
-    if (showCursor && cursorRef.current) {
+    if (showCursor && !still && cursorRef.current) {
       gsap.set(cursorRef.current, { opacity: 1 });
       gsap.to(cursorRef.current, {
         opacity: 0,
@@ -82,11 +83,13 @@ const TextType = ({
         yoyo: true,
         ease: "power2.inOut",
       });
+      const cursor = cursorRef.current;
+      return () => gsap.killTweensOf(cursor);
     }
-  }, [showCursor, cursorBlinkDuration]);
+  }, [showCursor, cursorBlinkDuration, still]);
 
   useEffect(() => {
-    if (!isVisible) return;
+    if (!isVisible || still) return;
 
     let timeout;
     const currentText = textArray[currentTextIndex];
@@ -156,6 +159,7 @@ const TextType = ({
     reverseMode,
     variableSpeed,
     onSentenceComplete,
+    still,
   ]);
 
   const shouldHideCursor =
@@ -173,9 +177,9 @@ const TextType = ({
       className="text-type__content"
       style={{ color: getCurrentTextColor() }}
     >
-      {displayedText}
+      {still ? textArray[0] : displayedText}
     </span>,
-    showCursor && (
+    showCursor && !still && (
       <span
         ref={cursorRef}
         className={`text-type__cursor ${cursorClassName} ${shouldHideCursor ? "text-type__cursor--hidden" : ""}`}

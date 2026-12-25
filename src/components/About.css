@@ -1,4 +1,4 @@
-/* ─── About Section — Split Hero ─── */
+/* ─── About Section: Split Hero ─── */
 .about-section {
   min-height: 100vh;
   display: flex;
@@ -156,61 +156,6 @@
   font-weight: 600;
 }
 
-/* ─── Stats row — bordered cards ─── */
-.about-stats-row {
-  display: flex;
-  align-items: stretch;
-  gap: 1rem;
-}
-
-.about-stat-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 1rem 1.5rem;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(15, 15, 30, 0.5);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.about-stat-card:hover {
-  border-color: rgba(0, 212, 255, 0.2);
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.06);
-}
-
-.about-stat-value {
-  display: flex;
-  align-items: baseline;
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #fff;
-}
-
-.about-stat-value .count-up-text {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #fff;
-}
-
-.about-stat-suffix {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--neon-cyan, #00d4ff);
-  margin-left: 2px;
-}
-
-.about-stat-label {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.5);
-  letter-spacing: 0.03em;
-}
-
 /* ─── CTA button ─── */
 .about-actions {
   display: flex;
@@ -274,9 +219,6 @@
     font-size: 2.8rem;
   }
 
-  .about-stat-card {
-    padding: 0.85rem 1.15rem;
-  }
 }
 
 @media (max-width: 768px) {
@@ -307,10 +249,6 @@
     font-size: 2.2rem;
   }
 
-  .about-stats-row {
-    justify-content: center;
-  }
-
   .about-actions {
     justify-content: center;
   }
@@ -333,28 +271,6 @@
     font-size: 1rem;
   }
 
-  .about-stats-row {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .about-stat-card {
-    padding: 0.75rem 1rem;
-  }
-
-  .about-stat-value,
-  .about-stat-value .count-up-text {
-    font-size: 2rem;
-  }
-
-  .about-stat-suffix {
-    font-size: 1.5rem;
-  }
-
-  .about-stat-label {
-    font-size: 0.72rem;
-  }
-
   .about-btn {
     width: 100%;
     max-width: 280px;
@@ -371,9 +287,6 @@
   .about-photo,
   .about-photo-border,
   .about-btn,
-  .about-stat-card {
-    transition: none;
-  }
 
   .about-decor-tl,
   .about-decor-br {

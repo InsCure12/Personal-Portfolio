@@ -1,5 +1,6 @@
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 import { ArrowUp } from "lucide-react";
+import { scrollToSection } from "@/lib/scroll";
 import "./Footer.css";
 
 const quickLinks = [
@@ -14,10 +15,6 @@ const socialLinks = [
   { icon: FaLinkedin, href: "https://www.linkedin.com/in/i-putu-mahadiputra-udayana-7252012ab/", label: "LinkedIn" },
   { icon: FaInstagram, href: "https://www.instagram.com/adip.jpeg/", label: "Instagram" },
 ];
-
-const scrollToSection = (id: string) => {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-};
 
 const Footer = () => {
   return (

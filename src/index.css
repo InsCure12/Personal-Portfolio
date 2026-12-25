@@ -113,6 +113,20 @@ body {
     position: relative;
   }
 
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
   /* Global focus-visible */
   :focus-visible {
     outline: 2px solid var(--neon-cyan);
@@ -259,6 +273,12 @@ html {
   .pt-50 {
     padding-top: 5rem;
   }
+}
+
+[data-motion="paused"] *,
+[data-motion="paused"] *::before,
+[data-motion="paused"] *::after {
+  animation-play-state: paused !important;
 }
 
 /* Global reduced motion */

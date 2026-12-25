@@ -134,7 +134,9 @@ export default function Resume() {
         transition={{ duration: 0.6 }}
       >
         <p className="resume-label">My Journey</p>
-        <GradientText>Resume</GradientText>
+        <h2>
+          <GradientText>Resume</GradientText>
+        </h2>
       </motion.div>
 
       {/* Legend */}

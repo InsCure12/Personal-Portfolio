@@ -95,6 +95,7 @@
   z-index: 1;
   background: none;
   border: none;
+  min-height: 44px;
   padding: 0.55rem 1.25rem;
   color: rgba(255, 255, 255, 0.55);
   font-size: 0.875rem;
@@ -171,6 +172,39 @@
 
 .mobile-menu-button.open .hamburger-line:nth-child(3) {
   transform: rotate(-45deg) translate(5px, -5px);
+}
+
+.motion-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(10, 10, 18, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  pointer-events: auto;
+  transition: border-color 0.3s ease;
+}
+
+.motion-toggle:hover {
+  border-color: var(--neon-cyan);
+}
+
+.motion-toggle:active {
+  background: rgba(0, 212, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+  .motion-toggle {
+    right: auto;
+    left: 1rem;
+  }
 }
 
 /* ─── Mobile drawer ─── */
