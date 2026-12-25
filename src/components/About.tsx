@@ -71,7 +71,7 @@ const About = () => {
             Hi, I&apos;m <strong>I Putu Mahadiputra Udayana</strong>, a
             Frontend Developer from Bali with 2+ years of hands-on experience
             building web applications that are fast, accessible, and a pleasure
-            to use. I specialise in React &amp; TypeScript, and I care deeply
+            to use. I work mainly with React &amp; TypeScript, and I care deeply
             about turning complex requirements into clean, maintainable code.
             When I&apos;m not writing code, I&apos;m behind a camera.
           </p>

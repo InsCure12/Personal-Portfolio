@@ -5,7 +5,7 @@ import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 import GradientText from "./GradientText";
 import "./Contact.css";
 
-const WHATSAPP_NUMBER = "6285190810904"; // Replace with actual number
+const WHATSAPP_NUMBER = "6282145419561";
 const WHATSAPP_TEMPLATE = encodeURIComponent(
   "Hi Adip! I came across your portfolio and I'd love to discuss a project with you. Are you available for a quick chat?",
 );

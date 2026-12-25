@@ -24,7 +24,7 @@ import { VscVscode } from "react-icons/vsc";
 import GradientText from "./GradientText";
 import "./Skills.css";
 
-type SkillLevel = "Proficient" | "Experienced" | "Familiar";
+type SkillLevel = "Proficient" | "Experienced" | "Intermediate" | "Basic" | "Familiar";
 
 interface Skill {
   name: string;
@@ -35,9 +35,9 @@ interface Skill {
 }
 
 const skills: Skill[] = [
-  { name: "React", icon: SiReact, color: "#61DAFB", level: "Proficient", category: "Frontend" },
-  { name: "TypeScript", icon: SiTypescript, color: "#3178C6", level: "Proficient", category: "Frontend" },
-  { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E", level: "Proficient", category: "Frontend" },
+  { name: "React", icon: SiReact, color: "#61DAFB", level: "Basic", category: "Frontend" },
+  { name: "TypeScript", icon: SiTypescript, color: "#3178C6", level: "Basic", category: "Frontend" },
+  { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E", level: "Intermediate", category: "Frontend" },
   { name: "HTML5", icon: SiHtml5, color: "#E34F26", level: "Proficient", category: "Frontend" },
   { name: "CSS3", icon: SiCss3, color: "#1572B6", level: "Proficient", category: "Frontend" },
   { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4", level: "Proficient", category: "Frontend" },
@@ -60,6 +60,8 @@ type Category = (typeof categories)[number];
 const levelColors: Record<SkillLevel, string> = {
   Proficient: "var(--neon-cyan)",
   Experienced: "var(--neon-green)",
+  Intermediate: "var(--neon-green)",
+  Basic: "#c084fc",
   Familiar: "#c084fc",
 };
 

@@ -15,16 +15,7 @@ interface ResumeItem {
 
 const timelineData: ResumeItem[] = [
   {
-    date: "2026 – Present",
-    title: "Full Stack Developer (Remote)",
-    place: "Gores Digital Technology",
-    description:
-      "Building scalable web applications and APIs, collaborating with cross-functional teams to deliver high-quality software solutions.",
-    icon: <Briefcase size={18} aria-hidden="true" />,
-    category: "experience",
-  },
-  {
-    date: "2023 – Present",
+    date: "2024 – Present",
     title: "Junior Web Developer (Remote)",
     place: "Balica Travel",
     description:
