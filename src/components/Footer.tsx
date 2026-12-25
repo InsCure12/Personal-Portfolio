@@ -13,7 +13,7 @@ const quickLinks = [
 const socialLinks = [
   { icon: FaGithub, href: "https://github.com/InsCure12", label: "GitHub" },
   { icon: FaLinkedin, href: "https://www.linkedin.com/in/i-putu-mahadiputra-udayana-7252012ab/", label: "LinkedIn" },
-  { icon: FaInstagram, href: "https://www.instagram.com/adip.jpeg/", label: "Instagram" },
+  { icon: FaInstagram, href: "https://www.instagram.com/adip.dev/", label: "Instagram" },
 ];
 
 const Footer = () => {
