@@ -1,74 +1,78 @@
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { MessageCircle } from "lucide-react";
-import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
-import GradientText from "./GradientText";
+import { useState } from "react";
+import { ArrowUp, Check, Copy, MessageCircle } from "lucide-react";
+import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { EMAIL, SOCIALS, WHATSAPP_URL } from "../links";
+import scene from "../assets/art/bali-dusk.webp";
 import "./Contact.css";
 
-const WHATSAPP_NUMBER = "6285190810904"; // Replace with actual number
-const WHATSAPP_TEMPLATE = encodeURIComponent(
-  "Hi Adip! I came across your portfolio and would love to discuss a project. Let's connect!",
-);
-
-const socialLinks = [
-  { icon: FaGithub, href: "https://github.com/InsCure12", label: "GitHub" },
-  {
-    icon: FaLinkedin,
-    href: "https://www.linkedin.com/in/i-putu-mahadiputra-udayana-7252012ab/",
-    label: "LinkedIn",
-  },
-  {
-    icon: FaInstagram,
-    href: "https://www.instagram.com/adip.dev/",
-    label: "Instagram",
-  },
+const LINKS = [
+  { label: "github", href: SOCIALS.github, Icon: FaGithub },
+  { label: "linkedin", href: SOCIALS.linkedin, Icon: FaLinkedin },
+  { label: "instagram", href: SOCIALS.instagram, Icon: FaInstagram },
 ];
 
+const COPY_LABEL = { idle: "copy email", copied: "copied", failed: "copy failed" };
+
 const Contact = () => {
-  const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const [copy, setCopy] = useState<keyof typeof COPY_LABEL>("idle");
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopy("copied");
+    } catch {
+      setCopy("failed"); // the address is printed right below, so it can still be selected
+    }
+    setTimeout(() => setCopy("idle"), 2000);
+  };
 
   return (
-    <section className="contact-section" ref={ref}>
-      <motion.div
-        className="contact-content"
-        initial={{ opacity: 0, y: 30 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.6 }}
-      >
-        <span className="contact-label">Get In Touch</span>
-        <h2 className="contact-heading">
-          <GradientText>Let's Work Together</GradientText>
-        </h2>
-        <p className="contact-subtext">
-          Have a project in mind? Let's chat and bring your ideas to life.
-        </p>
-
-        <a
-          className="contact-whatsapp-btn"
-          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_TEMPLATE}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <MessageCircle size={22} aria-hidden="true" />
-          Chat on WhatsApp
-        </a>
-
-        <div className="contact-social-row">
-          {socialLinks.map(({ icon: Icon, href, label }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-social-link"
-              aria-label={label}
-            >
-              <Icon size={22} />
-            </a>
-          ))}
+    <section id="contact" className="contact">
+      <img className="scene" src={scene} alt="" width={1920} height={1080} loading="lazy" />
+      <div className="dither dither-top" aria-hidden="true" />
+      <h2 className="plaque px">got a project? let's talk.</h2>
+      <div className="contact-card px">
+        <p>Tell me what you want to build, on WhatsApp or by email.</p>
+        <div className="actions">
+          <a
+            className="btn btn-green"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            chat on whatsapp
+            <MessageCircle size={18} aria-hidden="true" />
+          </a>
+          <button type="button" className="btn btn-ink copy-button" onClick={copyEmail}>
+            <span aria-live="polite">{COPY_LABEL[copy]}</span>
+            {copy === "copied" ? (
+              <Check size={18} aria-hidden="true" />
+            ) : (
+              <Copy size={18} aria-hidden="true" />
+            )}
+          </button>
         </div>
-      </motion.div>
+        <a className="contact-email" href={`mailto:${EMAIL}`}>
+          {EMAIL}
+        </a>
+        <ul className="socials">
+          {LINKS.map(({ label, href, Icon }) => (
+            <li key={label}>
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                <Icon size={18} aria-hidden="true" />
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <footer className="site-footer px">
+        <span>made in bali, {new Date().getFullYear()}</span>
+        <a href="#home">
+          back to top
+          <ArrowUp size={18} aria-hidden="true" />
+        </a>
+      </footer>
     </section>
   );
 };

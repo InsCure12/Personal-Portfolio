@@ -1,158 +1,44 @@
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import GradientText from "./GradientText";
-import CountUp from "./CountUp";
+import photo from "../assets/shots/adip.webp";
 import "./About.css";
-import imgProfile from "../assets/img/img-3440.jpg";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { delayChildren: 0.15, staggerChildren: 0.1 },
-  },
-};
+const FACTS = [
+  { value: "2+", label: "years experience" },
+  { value: "20+", label: "projects finished" },
+  { value: "5+", label: "certifications" },
+];
 
-const itemVariants = {
-  hidden: { y: 30, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: { duration: 0.55, ease: "easeOut" as const },
-  },
-};
-
-const About = () => {
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.2 });
-
-  return (
-    <div className="about-section" ref={ref}>
-      <motion.div
-        className="about-split"
-        variants={containerVariants}
-        initial="hidden"
-        animate={inView ? "visible" : "hidden"}
-      >
-        {/* Left: Photo with decorative arcs */}
-        <motion.div className="about-photo-col" variants={itemVariants}>
-          <div className="about-photo-wrapper">
-            <img
-              src={imgProfile}
-              alt="Putu Adip"
-              className="about-photo"
-              loading="lazy"
-            />
-            <div className="about-photo-border" />
-            {/* Decorative arc elements */}
-            <div className="about-decor about-decor-tl" />
-            <div className="about-decor about-decor-br" />
-          </div>
-        </motion.div>
-
-        {/* Right: Text content */}
-        <motion.div className="about-text-col" variants={itemVariants}>
-          <span className="about-label">About Me</span>
-
-          <h2 className="about-heading">
-            I Am Available For{" "}
-            <GradientText
-              colors={["#00d4ff", "#64ffda", "#00d4ff", "#64ffda", "#00d4ff"]}
-              animationSpeed={10}
-              showBorder={false}
-              className="custom-class"
-            >
-              Web Development
-            </GradientText>{" "}
-            Project
-          </h2>
-
-          <p className="about-bio">
-            Hi, I&apos;m <strong>I Putu Mahadiputra Udayana</strong> &mdash; a
-            passionate and curious learner with a strong interest in information
-            technology and photography. I&apos;m currently exploring
-            programming, particularly how technology can solve real-world
-            problems, and I enjoy breaking down complex ideas into simple,
-            actionable solutions.
-          </p>
-
-          {/* Stats cards */}
-          <div className="about-stats-row">
-            <div className="about-stat-card">
-              <span className="about-stat-value">
-                <CountUp
-                  from={0}
-                  to={2}
-                  direction="up"
-                  duration={2}
-                  delay={0.4}
-                  className="count-up-text"
-                />
-                <span className="about-stat-suffix">+</span>
-              </span>
-              <span className="about-stat-label">Years Experience</span>
-            </div>
-
-            <div className="about-stat-card">
-              <span className="about-stat-value">
-                <CountUp
-                  from={0}
-                  to={20}
-                  direction="up"
-                  duration={2}
-                  delay={0.6}
-                  className="count-up-text"
-                />
-                <span className="about-stat-suffix">+</span>
-              </span>
-              <span className="about-stat-label">Projects finished</span>
-            </div>
-
-            <div className="about-stat-card">
-              <span className="about-stat-value">
-                <CountUp
-                  from={0}
-                  to={5}
-                  direction="up"
-                  duration={2}
-                  delay={0.8}
-                  className="count-up-text"
-                />
-                <span className="about-stat-suffix">+</span>
-              </span>
-              <span className="about-stat-label">Certifications</span>
-            </div>
-          </div>
-
-          {/* CTA button */}
-          <div className="about-actions">
-            <button
-              className="about-btn about-btn-primary"
-              onClick={() =>
-                document
-                  .getElementById("portfolio")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-            >
-              Get In Touch
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M5 12h14" />
-                <path d="M12 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-        </motion.div>
-      </motion.div>
+const About = () => (
+  <section id="about" className="section about">
+    <div className="about-text">
+      <h2>a bit about me</h2>
+      <p className="lead">
+        My full name is I Putu Mahadiputra Udayana, but Adip is fine. I like taking a complicated
+        problem apart until the solution is simple enough to use.
+      </p>
+      <p>
+        Right now I work remotely as a full stack developer at Gores Digital Technology and build
+        the web side of Balica Travel, while studying information systems at ITB STIKOM Bali.
+      </p>
+      <p>Away from the editor I'm usually behind a camera.</p>
+      <ul className="facts">
+        {FACTS.map(({ value, label }) => (
+          <li key={label} className="chip px">
+            <strong>{value}</strong> {label}
+          </li>
+        ))}
+      </ul>
     </div>
-  );
-};
+    <figure className="window px">
+      <figcaption>adip.jpg</figcaption>
+      <img
+        src={photo}
+        alt="Adip in sunglasses and a dark shirt, leaning back on a folding chair"
+        width={800}
+        height={920}
+        loading="lazy"
+      />
+    </figure>
+  </section>
+);
 
 export default About;

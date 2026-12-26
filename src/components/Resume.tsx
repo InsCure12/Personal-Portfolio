@@ -1,166 +1,72 @@
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { GraduationCap, Briefcase, Camera } from "lucide-react";
-import GradientText from "./GradientText";
+import { Download } from "lucide-react";
 import "./Resume.css";
 
-interface ResumeItem {
-  date: string;
-  title: string;
-  place: string;
-  description: string;
-  icon: React.ReactNode;
-  category: "education" | "experience";
-}
-
-const timelineData: ResumeItem[] = [
+const WORK = [
   {
-    date: "2026 – Present",
-    title: "Full Stack Developer (Remote)",
+    date: "2026 to now",
+    title: "Full stack developer, remote",
     place: "Gores Digital Technology",
-    description:
-      "Building scalable web applications and APIs, collaborating with cross-functional teams to deliver high-quality software solutions.",
-    icon: <Briefcase size={18} aria-hidden="true" />,
-    category: "experience",
+    description: "Web applications and APIs, built with cross-functional teams.",
   },
   {
-    date: "2023 – Present",
-    title: "Junior Web Developer (Remote)",
+    date: "2023 to now",
+    title: "Junior web developer, remote",
     place: "Balica Travel",
-    description:
-      "Building and maintaining web applications for a travel company, handling frontend development and UI/UX improvements.",
-    icon: <Briefcase size={18} aria-hidden="true" />,
-    category: "experience",
-  },
-  {
-    date: "2025",
-    title: "Full Stack Development",
-    place: "Hacktiv8",
-    description:
-      "Intensive bootcamp covering full-stack JavaScript development with modern frameworks and best practices.",
-    icon: <GraduationCap size={18} aria-hidden="true" />,
-    category: "education",
-  },
-  {
-    date: "2025",
-    title: "Web Development",
-    place: "Purwadhika Bootcamp",
-    description:
-      "Hands-on training in modern web development workflows, deployment, and collaborative engineering.",
-    icon: <GraduationCap size={18} aria-hidden="true" />,
-    category: "education",
-  },
-  {
-    date: "2023 – Present",
-    title: "Technology Information System",
-    place: "ITB STIKOM Bali",
-    description:
-      "Pursuing a degree in Information Technology Systems, covering software engineering, databases, and web technologies.",
-    icon: <GraduationCap size={18} aria-hidden="true" />,
-    category: "education",
+    description: "Frontend development, upkeep and UI improvements for a travel company.",
   },
 ];
 
-const cardVariants = {
-  hiddenLeft: { opacity: 0, x: -60 },
-  hiddenRight: { opacity: 0, x: 60 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.55, ease: "easeOut" },
+const EDUCATION = [
+  {
+    date: "2025",
+    title: "Full stack development",
+    place: "Hacktiv8",
+    description: "Intensive bootcamp in full stack JavaScript.",
   },
-};
+  {
+    date: "2025",
+    title: "Web development",
+    place: "Purwadhika",
+    description: "Bootcamp on web workflows, deployment and working in a team.",
+  },
+  {
+    date: "2023 to now",
+    title: "Information technology systems",
+    place: "ITB STIKOM Bali",
+    description: "Degree covering software engineering, databases and web technology.",
+  },
+];
 
-function TimelineCard({ item, index }: { item: ResumeItem; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-  const side = index % 2 === 0 ? "left" : "right";
+const Log = ({ title, items }: { title: string; items: typeof WORK }) => (
+  <div className="log">
+    <h3>{title}</h3>
+    <ol>
+      {items.map((item) => (
+        <li key={item.place}>
+          <span className="log-date">{item.date}</span>
+          <h4>{item.title}</h4>
+          <p className="log-place">{item.place}</p>
+          <p>{item.description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+);
 
-  return (
-    <div className={`timeline-entry timeline-${side}`} ref={ref}>
-      <motion.div
-        className={`timeline-card timeline-card--${item.category}`}
-        variants={cardVariants}
-        initial={side === "left" ? "hiddenLeft" : "hiddenRight"}
-        animate={isInView ? "visible" : undefined}
-      >
-        <div className="timeline-card-header">
-          <span className="timeline-date">{item.date}</span>
-          <span className={`timeline-badge timeline-badge--${item.category}`}>
-            {item.category === "education" ? "Education" : "Experience"}
-          </span>
-        </div>
-        <h3 className="timeline-title">{item.title}</h3>
-        <p className="timeline-place">{item.place}</p>
-        <p className="timeline-desc">{item.description}</p>
-      </motion.div>
-
-      {/* Center dot */}
-      <motion.div
-        className={`timeline-dot timeline-dot--${item.category}`}
-        initial={{ scale: 0 }}
-        animate={isInView ? { scale: 1 } : undefined}
-        transition={{
-          duration: 0.35,
-          delay: 0.15,
-          type: "spring",
-          stiffness: 260,
-          damping: 20,
-        }}
-      >
-        <span
-          className="timeline-dot-icon"
-          aria-label={
-            item.category === "education" ? "Education" : "Experience"
-          }
-        >
-          {item.icon}
-        </span>
-      </motion.div>
+const Resume = () => (
+  <section id="resume" className="section">
+    <div className="resume-head">
+      <h2>so far</h2>
+      <a className="btn" href="/CV-Adip.pdf" target="_blank" rel="noopener noreferrer">
+        download cv
+        <Download size={18} aria-hidden="true" />
+      </a>
     </div>
-  );
-}
+    <div className="logs">
+      <Log title="work" items={WORK} />
+      <Log title="education" items={EDUCATION} />
+    </div>
+  </section>
+);
 
-export default function Resume() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
-
-  return (
-    <section className="resume-section" id="resume" ref={sectionRef}>
-      <motion.div
-        className="resume-header"
-        initial={{ opacity: 0, y: 30 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.6 }}
-      >
-        <p className="resume-label">My Journey</p>
-        <GradientText>Resume</GradientText>
-      </motion.div>
-
-      {/* Legend */}
-      <motion.div
-        className="timeline-legend"
-        initial={{ opacity: 0, y: 15 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.5, delay: 0.2 }}
-      >
-        <span className="legend-item">
-          <span className="legend-dot legend-dot--education" />
-          Education
-        </span>
-        <span className="legend-item">
-          <span className="legend-dot legend-dot--experience" />
-          Experience
-        </span>
-      </motion.div>
-
-      {/* Timeline */}
-      <div className="timeline-wrapper">
-        <div className="timeline-line" />
-        {timelineData.map((item, i) => (
-          <TimelineCard key={item.title + item.place} item={item} index={i} />
-        ))}
-      </div>
-    </section>
-  );
-}
+export default Resume;

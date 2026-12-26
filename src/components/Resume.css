@@ -1,387 +1,53 @@
-/* ── Resume Section ── */
-.resume-section {
-  min-height: 100vh;
-  padding: 6rem 2rem 4rem;
+.resume-head {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.5rem;
-}
-
-/* Header */
-.resume-header {
-  text-align: center;
-}
-
-.resume-header .animated-gradient-text {
-  font-size: 3.5rem;
-  font-weight: 700;
-}
-
-.resume-label {
-  display: inline-block;
-  width: fit-content;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 2.5px;
-  color: var(--neon-cyan);
-  background: rgba(0, 212, 255, 0.08);
-  border: 1px solid rgba(0, 212, 255, 0.15);
-  padding: 0.35rem 1rem;
-  border-radius: 6px;
-  margin-bottom: 0.75rem;
-}
-
-/* ── Legend ── */
-.timeline-legend {
-  display: flex;
-  gap: 1.5rem;
-  align-items: center;
-}
-
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.55);
-  letter-spacing: 0.3px;
-}
-
-.legend-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-.legend-dot--education {
-  background: var(--neon-cyan);
-  box-shadow: 0 0 6px rgba(0, 212, 255, 0.4);
-}
-
-.legend-dot--experience {
-  background: var(--neon-purple);
-  box-shadow: 0 0 6px rgba(168, 85, 247, 0.4);
-}
-
-/* ── Timeline Wrapper ── */
-.timeline-wrapper {
-  position: relative;
-  width: 100%;
-  max-width: 1100px;
-  padding: 1rem 0 2rem;
-}
-
-/* Center vertical line */
-.timeline-line {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.08) 10%,
-    rgba(255, 255, 255, 0.08) 90%,
-    transparent 100%
-  );
-  transform: translateX(-50%);
-}
-
-/* ── Entry (row) ── */
-.timeline-entry {
-  position: relative;
-  display: flex;
-  align-items: center;
-  width: 100%;
-  margin-bottom: 2rem;
-}
-
-.timeline-entry:last-child {
-  margin-bottom: 0;
-}
-
-/* Left card: card on left side, right half empty */
-.timeline-left {
-  justify-content: flex-start;
-  padding-right: calc(50% + 32px);
-}
-
-/* Right card: card on right side, left half empty */
-.timeline-right {
-  justify-content: flex-end;
-  padding-left: calc(50% + 32px);
-}
-
-/* ── Card ── */
-.timeline-card {
-  position: relative;
-  width: 100%;
-  padding: 1.5rem 1.6rem;
-  border-radius: 14px;
-  background: rgba(15, 15, 30, 0.5);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.3s ease;
-}
-
-.timeline-card:hover {
-  transform: translateY(-2px);
-}
-
-.timeline-card--education:hover {
-  border-color: rgba(0, 212, 255, 0.2);
-  box-shadow:
-    0 8px 28px rgba(0, 212, 255, 0.06),
-    0 0 0 1px rgba(0, 212, 255, 0.05);
-}
-
-.timeline-card--experience:hover {
-  border-color: rgba(168, 85, 247, 0.2);
-  box-shadow:
-    0 8px 28px rgba(168, 85, 247, 0.06),
-    0 0 0 1px rgba(168, 85, 247, 0.05);
-}
-
-/* Arrow pointer toward the center line */
-.timeline-left .timeline-card::after {
-  content: "";
-  position: absolute;
-  right: -8px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 0;
-  height: 0;
-  border-top: 8px solid transparent;
-  border-bottom: 8px solid transparent;
-  border-left: 8px solid rgba(15, 15, 30, 0.5);
-}
-
-.timeline-right .timeline-card::after {
-  content: "";
-  position: absolute;
-  left: -8px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 0;
-  height: 0;
-  border-top: 8px solid transparent;
-  border-bottom: 8px solid transparent;
-  border-right: 8px solid rgba(15, 15, 30, 0.5);
-}
-
-/* ── Card Content ── */
-.timeline-card-header {
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.6rem;
+  gap: 16px;
+  margin-bottom: 48px;
 }
 
-.timeline-date {
-  font-size: 0.95rem;
+.resume-head h2 {
+  margin: 0;
+}
+
+.logs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px 64px;
+}
+
+.log li {
+  padding-block: 24px;
+  border-top: 3px solid var(--ink);
+}
+
+.log h3 {
+  margin-bottom: 12px;
+}
+
+.log h4 {
+  margin-top: 4px;
+  font-size: 20px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  color: var(--neon-cyan);
 }
 
-.timeline-badge {
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  padding: 0.3rem 0.8rem;
-  border-radius: 20px;
+.log-date {
+  color: var(--green);
+  font: 22px/1 var(--pixel);
 }
 
-.timeline-badge--education {
-  color: var(--neon-cyan);
-  background: rgba(0, 212, 255, 0.1);
-  border: 1px solid rgba(0, 212, 255, 0.15);
+.log-place {
+  margin-bottom: 8px;
+  font-weight: 500;
 }
 
-.timeline-badge--experience {
-  color: var(--neon-purple);
-  background: rgba(168, 85, 247, 0.1);
-  border: 1px solid rgba(168, 85, 247, 0.15);
+.log p:last-child {
+  color: var(--ink-soft);
 }
 
-.timeline-title {
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: #fff;
-  line-height: 1.3;
-  margin-bottom: 0.25rem;
-}
-
-.timeline-place {
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.5);
-  margin-bottom: 0.5rem;
-}
-
-.timeline-desc {
-  font-size: 1.1rem;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.55);
-}
-
-/* ── Center Dot ── */
-.timeline-dot {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(15, 15, 30, 0.95);
-  z-index: 2;
-}
-
-.timeline-dot--education {
-  border: 2px solid rgba(0, 212, 255, 0.35);
-  box-shadow: 0 0 12px rgba(0, 212, 255, 0.15);
-}
-
-.timeline-dot--experience {
-  border: 2px solid rgba(168, 85, 247, 0.35);
-  box-shadow: 0 0 12px rgba(168, 85, 247, 0.15);
-}
-
-.timeline-dot-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-}
-
-/* ── Responsive: stack on mobile ── */
-@media (max-width: 768px) {
-  .resume-section {
-    padding: 4rem 1rem 3rem;
-    gap: 2rem;
-  }
-
-  .timeline-wrapper {
-    max-width: 100%;
-    padding-left: 28px;
-  }
-
-  .timeline-line {
-    left: 18px;
-    transform: none;
-  }
-
-  .timeline-entry {
-    margin-bottom: 1.5rem;
-  }
-
-  .timeline-left,
-  .timeline-right {
-    justify-content: flex-start;
-    padding-left: 36px;
-    padding-right: 0;
-  }
-
-  .timeline-dot {
-    left: 18px;
-    width: 32px;
-    height: 32px;
-  }
-
-  .timeline-dot-icon {
-    color: #fff;
-  }
-
-  .resume-header .animated-gradient-text {
-    font-size: 2.8rem;
-  }
-
-  /* Hide arrow pointers on mobile */
-  .timeline-left .timeline-card::after,
-  .timeline-right .timeline-card::after {
-    display: none;
-  }
-
-  .timeline-card {
-    padding: 1.2rem 1.25rem;
-  }
-
-  .timeline-title {
-    font-size: 1.2rem;
-  }
-
-  .timeline-desc {
-    font-size: 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .resume-section {
-    padding: 3rem 0.75rem 2rem;
-    gap: 1.5rem;
-  }
-
-  .timeline-wrapper {
-    padding-left: 22px;
-  }
-
-  .timeline-line {
-    left: 14px;
-  }
-
-  .timeline-dot {
-    left: 14px;
-    width: 28px;
-    height: 28px;
-  }
-
-  .timeline-dot-icon {
-    color: #fff;
-  }
-
-  .timeline-left,
-  .timeline-right {
-    padding-left: 28px;
-  }
-
-  .timeline-card {
-    padding: 0.95rem 1rem;
-  }
-
-  .timeline-card-header {
-    flex-wrap: wrap;
-    gap: 0.35rem;
-  }
-
-  .resume-header .animated-gradient-text {
-    font-size: 2.2rem;
-  }
-
-  .timeline-title {
-    font-size: 1.1rem;
-  }
-
-  .timeline-badge {
-    font-size: 0.75rem;
-  }
-}
-
-/* ── Reduced motion ── */
-@media (prefers-reduced-motion: reduce) {
-  .timeline-card {
-    transition: none;
+@media (max-width: 760px) {
+  .logs {
+    grid-template-columns: 1fr;
   }
 }
