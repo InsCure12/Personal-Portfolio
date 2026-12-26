@@ -30,8 +30,8 @@ const Contact = () => {
     <section id="contact" className="contact">
       <img className="scene" src={scene} alt="" width={1920} height={1080} loading="lazy" />
       <div className="dither dither-top" aria-hidden="true" />
-      <h2 className="plaque px">got a project? let's talk.</h2>
-      <div className="contact-card px">
+      <h2 className="plaque px" data-reveal>got a project? let's talk.</h2>
+      <div className="contact-card px" data-reveal>
         <p>Tell me what you want to build, on WhatsApp or by email.</p>
         <div className="actions">
           <a

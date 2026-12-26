@@ -1,0 +1,114 @@
+/* Scroll animation. Everything moves in steps, like sprites. With reduced motion
+   none of this applies and the page is simply static. */
+@media (prefers-reduced-motion: no-preference) {
+  /* headings: wiped in from the left, like game dialogue */
+  h2[data-reveal]:not(.plaque) {
+    transition: clip-path 0.6s steps(14);
+  }
+
+  h2[data-reveal]:not(.plaque, .in) {
+    opacity: 0;
+    clip-path: inset(0 99% 0 0);
+  }
+
+  /* photo: loads row by row */
+  .window[data-reveal] img {
+    transition: clip-path 0.9s steps(12);
+  }
+
+  .window[data-reveal]:not(.in) img {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  /* chips: pop in one after another, --i is the position */
+  [data-reveal] > .chip {
+    transition:
+      opacity 0.01s,
+      transform 0.18s steps(3);
+    transition-delay: calc(var(--i) * 60ms);
+  }
+
+  [data-reveal]:not(.in) > .chip {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  /* laptops: the lid opens */
+  .laptop-lid {
+    transform-origin: bottom;
+    transition: transform 0.45s steps(7);
+  }
+
+  .laptop[data-reveal]:not(.in) .laptop-lid {
+    transform: scaleY(0);
+  }
+
+  .project:nth-child(3n + 2) .laptop-lid {
+    transition-delay: 0.12s;
+  }
+
+  .project:nth-child(3n) .laptop-lid {
+    transition-delay: 0.24s;
+  }
+
+  /* resume: the rule draws itself */
+  .log li::before {
+    transform-origin: left;
+    transition: transform 0.6s steps(16);
+  }
+
+  .log li[data-reveal]:not(.in)::before {
+    transform: scaleX(0);
+  }
+
+  /* contact: the plaque and card drop into place */
+  .plaque[data-reveal],
+  .contact-card[data-reveal] {
+    transition: transform 0.4s steps(6);
+  }
+
+  .plaque[data-reveal]:not(.in) {
+    transform: translateY(-48px);
+  }
+
+  .contact-card[data-reveal]:not(.in) {
+    transform: translateY(48px);
+  }
+
+  /* Scenes drift slower than the page. Browsers without scroll timelines keep them still. */
+  @supports (animation-timeline: view()) {
+    .hero {
+      view-timeline: --hero;
+    }
+
+    .hero .scene,
+    .walker {
+      animation: scene-drift linear both;
+      animation-timeline: --hero;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+
+    .contact {
+      view-timeline: --contact;
+    }
+
+    .contact .scene {
+      animation: scene-settle linear both;
+      animation-timeline: --contact;
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+
+    /* `translate`, because the walk already uses `transform` */
+    @keyframes scene-drift {
+      to {
+        translate: 0 14svh;
+      }
+    }
+
+    @keyframes scene-settle {
+      from {
+        translate: 0 -28svh;
+      }
+    }
+  }
+}

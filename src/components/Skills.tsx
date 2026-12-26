@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import {
   SiReact,
   SiTypescript,
@@ -57,14 +58,14 @@ const LEVELS: { level: string; skills: [string, IconType][] }[] = [
 
 const Skills = () => (
   <section id="skills" className="section">
-    <h2>what i build with</h2>
+    <h2 data-reveal>what i build with</h2>
     <div className="inventory px">
       {LEVELS.map(({ level, skills }) => (
         <div key={level} className="inventory-row">
           <h3>{level}</h3>
-          <ul>
-            {skills.map(([name, Icon]) => (
-              <li key={name} className="chip px">
+          <ul data-reveal>
+            {skills.map(([name, Icon], i) => (
+              <li key={name} className="chip px" style={{ "--i": i } as CSSProperties}>
                 <Icon size={18} aria-hidden="true" />
                 {name}
               </li>

@@ -60,11 +60,11 @@ const projects: Project[] = [
 
 const Portfolio = () => (
   <section id="portfolio" className="section">
-    <h2>things i've built</h2>
+    <h2 data-reveal>things i've built</h2>
     <ul className="projects">
       {projects.map(({ image, title, tech, description, url }) => (
         <li key={title} className="project">
-          <div className="laptop" aria-hidden="true">
+          <div className="laptop" aria-hidden="true" data-reveal>
             <div className="laptop-lid px">
               <img src={image} alt="" width={960} height={600} loading="lazy" />
             </div>

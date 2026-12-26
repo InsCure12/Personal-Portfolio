@@ -18,8 +18,16 @@
 }
 
 .log li {
-  padding-block: 24px;
-  border-top: 3px solid var(--ink);
+  position: relative;
+  padding-block: 27px 24px;
+}
+
+.log li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--ink);
 }
 
 .log h3 {

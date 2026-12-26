@@ -42,7 +42,7 @@ const Log = ({ title, items }: { title: string; items: typeof WORK }) => (
     <h3>{title}</h3>
     <ol>
       {items.map((item) => (
-        <li key={item.place}>
+        <li key={item.place} data-reveal>
           <span className="log-date">{item.date}</span>
           <h4>{item.title}</h4>
           <p className="log-place">{item.place}</p>
@@ -56,7 +56,7 @@ const Log = ({ title, items }: { title: string; items: typeof WORK }) => (
 const Resume = () => (
   <section id="resume" className="section">
     <div className="resume-head">
-      <h2>so far</h2>
+      <h2 data-reveal>so far</h2>
       <a className="btn" href="/CV-Adip.pdf" target="_blank" rel="noopener noreferrer">
         download cv
         <Download size={18} aria-hidden="true" />
