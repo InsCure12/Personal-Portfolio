@@ -78,7 +78,7 @@ const Home = () => {
       />
       <div className="hero-copy">
         <h1>hi, i'm adip.</h1>
-        <p>Web developer in Bali. I build websites and web apps with React, TypeScript and Next.js.</p>
+        <p>Frontend developer from Bali. I build websites and web apps with React, TypeScript and Next.js.</p>
         <div className="actions">
           <a className="btn btn-ink" href="#portfolio">
             see my work

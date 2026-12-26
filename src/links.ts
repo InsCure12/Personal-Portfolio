@@ -1,7 +1,7 @@
 export const EMAIL = "mahadiputra09@gmail.com";
 
 export const WHATSAPP_URL = `https://wa.me/6285190810904?text=${encodeURIComponent(
-  "Hi Adip! I came across your portfolio and would love to discuss a project. Let's connect!",
+  "Hi Adip! I came across your portfolio and I'd love to discuss a project with you. Are you available for a quick chat?",
 )}`;
 
 export const SOCIALS = {

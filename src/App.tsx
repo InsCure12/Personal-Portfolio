@@ -5,6 +5,8 @@ import Skills from "./components/Skills";
 import Portfolio from "./components/Portfolio";
 import Resume from "./components/Resume";
 import Contact from "./components/Contact";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 const App = () => (
   <>
@@ -20,6 +22,8 @@ const App = () => (
       <Resume />
       <Contact />
     </main>
+    <Analytics />
+    <SpeedInsights />
   </>
 );
 

@@ -1,6 +1,6 @@
 # Design
 
-Pixel-art portfolio for Putu Adip, a web developer in Bali. Reference: jalovectadeas.cz, with its own scenes and character.
+Pixel-art portfolio for Putu Adip, a frontend developer from Bali. Reference: jalovectadeas.cz, with its own scenes and character.
 Dial: ENERGY 3 / RHYTHM 2 / MOTION 2
 
 - **World:** Bali rice terraces. Midday in the hero, the same view at sunset in the contact section, so the page runs from day to evening.

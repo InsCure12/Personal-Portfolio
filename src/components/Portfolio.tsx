@@ -46,15 +46,15 @@ const projects: Project[] = [
   },
   {
     image: terrapadel,
-    title: "Terrapadel",
+    title: "Terra Padel",
     tech: "Next.js, Tailwind CSS",
     description: "Landing page for a padel club.",
   },
   {
     image: jobsheet,
-    title: "Jobsheet",
+    title: "FreelanceKu Tracker",
     tech: "Next.js, Tailwind CSS",
-    description: "Freelance tracking app for projects and payments.",
+    description: "Log freelance jobs, track invoices and follow revenue.",
   },
 ];
 
