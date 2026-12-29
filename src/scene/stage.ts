@@ -54,11 +54,25 @@ export async function createStage(canvas: HTMLCanvasElement, onProgress: (loaded
   window.addEventListener("pointermove", onMove);
 
   let [w, h, last, shown, awake] = [0, 0, 0, 0, 0];
+  let sharpness = Math.min(window.devicePixelRatio, window.matchMedia("(pointer: coarse)").matches ? 1.5 : 2);
+  let [frames, spent] = [0, 0];
+
+  /** Trades sharpness for speed when the device cannot keep up. `ms` is the time since the last frame. */
+  const keepUp = (ms: number) => {
+    if (ms > 250) return; // a pause, not a slow frame
+    spent += ms;
+    if (++frames < 40) return;
+    if (spent / frames > 22 && sharpness > 1) {
+      sharpness = Math.max(1, sharpness * 0.8);
+      renderer.setPixelRatio(sharpness);
+    }
+    frames = spent = 0;
+  };
 
   const resize = (vw: number, vh: number) => {
     if (vw === w && vh === h) return;
     [w, h] = [vw, vh];
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(sharpness);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     Object.assign(flat, { right: w, bottom: -h });
@@ -104,12 +118,11 @@ export async function createStage(canvas: HTMLCanvasElement, onProgress: (loaded
     adip.root.rotation.y = yaw;
     adip.glasses.position.set(0, 0, 0);
     adip.glasses.rotation.x = 0;
-    room.chair.rotation.y = Math.max(yaw, 1.35);
 
     const scanY = lerp(-0.6, 3.35, clamp((p - 0.55) * 0.35 + view.scan * 0.9));
     adip.setScan(scanY, t);
     holo.update(t, span(p, 0.3, 1), scanY, aspect);
-    room.update(t, music);
+    if (p < 1) room.update(t, music, Math.max(yaw, 1.35));
 
     const size = lerp(deskSize, standSize, e);
     aim(lerp(0.5, 0, e) + mouse.sx * 0.05, lerp(0.42, 0.2, e) - mouse.sy * 0.025, size, lerp(1.35, 1.42, e));
@@ -117,8 +130,11 @@ export async function createStage(canvas: HTMLCanvasElement, onProgress: (loaded
     // the sun follows the camera round, so his face stays lit
     sun.position.set(-3.2 * lerp(1, 0.75, e), 7.5, 5.5);
 
-    slide(at[0], at[1] + (1 - span(p, 0.15, 0.75)) * 0.45 * h);
-    renderer.render(holo.scene, camera);
+    // at the desk the card covers it all
+    if (p > 0) {
+      slide(at[0], at[1] + (1 - span(p, 0.15, 0.75)) * 0.45 * h);
+      renderer.render(holo.scene, camera);
+    }
 
     if (p < 1) {
       renderer.clear(false, true, true);
@@ -163,14 +179,20 @@ export async function createStage(canvas: HTMLCanvasElement, onProgress: (loaded
 
   await Promise.all([ready, document.fonts.ready]);
   await Promise.all([actor, room.scene, holo.scene, contact.scene].map((s) => renderer.compileAsync(s, camera)));
+  // draw everything once behind the loading screen, so nothing is uploaded in the middle of a scroll
+  const first: View = { y: 0, vw: canvas.clientWidth, vh: canvas.clientHeight, leaveDesk: 0.5, scan: 0.5, push: 0, contactTop: 0 };
+  resize(first.vw, first.vh);
+  drawContact(first, 0, 0);
+  drawIntro(first, 0, false);
 
   return {
     render(view: View, now: number, music: boolean) {
       const intro = view.push < view.vh;
       const visible = intro || view.contactTop < view.vh;
       canvas.style.visibility = visible ? "visible" : "hidden";
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || document.documentElement.classList.contains("locked")) return;
       resize(view.vw, view.vh);
+      keepUp(now - last);
       const dt = Math.min((now - last) / 1000, 0.1);
       last = now;
       const t = reducedMotion.matches ? 0 : now / 1000;

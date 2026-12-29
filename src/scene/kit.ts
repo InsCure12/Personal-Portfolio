@@ -58,14 +58,17 @@ export function contactShadow(size: number, opacity: number, color = "90,60,30")
   return m;
 }
 
-export function lights(scene: THREE.Scene, sun: V3, reach: number, shadow = true) {
+/** `still`: draw the shadow once and keep it, until `shadow.needsUpdate` is set again. */
+export function lights(scene: THREE.Scene, sun: V3, reach: number, still = false) {
   scene.add(new THREE.HemisphereLight("#ffffff", "#ecd8bf", 2.15));
   const key = new THREE.DirectionalLight("#fff4e2", 1.85);
   key.position.set(...sun);
-  key.castShadow = shadow;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.radius = 7;
-  key.shadow.blurSamples = 16;
+  key.castShadow = true;
+  key.shadow.autoUpdate = !still;
+  key.shadow.needsUpdate = still;
+  key.shadow.mapSize.setScalar(still ? 1024 : 512);
+  key.shadow.radius = still ? 7 : 3.5;
+  key.shadow.blurSamples = still ? 16 : 8;
   key.shadow.normalBias = 0.03;
   key.shadow.bias = -0.0004;
   Object.assign(key.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 0.5, far: 24 });

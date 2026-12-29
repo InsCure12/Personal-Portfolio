@@ -4,7 +4,7 @@ import { box, clay, contactShadow, drawn, lights, put } from "./kit";
 /** Parcels and letters waiting next to Adip, plus the z's while he naps. */
 export function createContact() {
   const scene = new THREE.Scene();
-  lights(scene, [-3, 7, 6], 6);
+  lights(scene, [-3, 7, 6], 6, true);
   put(scene, new THREE.PlaneGeometry(30, 20), new THREE.ShadowMaterial({ color: "#7a5230", opacity: 0.22 }), [0, 0, 0], [-Math.PI / 2, 0, 0]).castShadow = false;
   scene.add(contactShadow(2.1, 0.4));
 
