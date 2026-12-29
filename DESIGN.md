@@ -1,14 +1,13 @@
 # Design
 
-Pixel-art portfolio for Putu Adip, a frontend developer from Bali. Reference: jalovectadeas.cz, with its own scenes and character.
-Dial: ENERGY 3 / RHYTHM 2 / MOTION 3
+3D portfolio for Putu Adip, a frontend developer from Bali. Reference, chosen by the owner: david-hckh.com. Layout, scroll choreography and palette follow it. Every model, picture and sound here is Adip's own or made in code; nothing is copied from that site.
+Dial: ENERGY 3 / RHYTHM 3 / MOTION 3
 
-- **World:** Bali rice terraces. Midday in the hero, the same view at sunset in the contact section, so the page runs from day to evening.
-- **Color** (`src/index.css`): paper `#f5f1e4`, ink `#1c2431`, one accent, rice green `#4f7012` (5.1:1 on paper). Other colors live only in the scenes and project screenshots.
-- **Type:** Jersey 15 for headings, buttons and labels because it is drawn on the same pixel grid as the art. Instrument Sans for reading text. Both are self-hosted.
-- **Voice:** pixel-font text is lowercase, reading text is in normal sentence case.
-- **Shape:** `.px` draws the stair-stepped corner. It is used for controls, chips and frames.
-- **Signature:** Adip in sunglasses, in the logo and walking toward the mouse in the hero. Drawn as a character grid in `src/components/Avatar.tsx`.
-- **Motion:** everything moves in `steps()`, like sprites. Each kind of content has its own scroll reveal (`src/reveal.css`, triggered by `data-reveal`), and the two scenes drift slower than the page. Body text is never hidden, and `prefers-reduced-motion` turns it all off. Adip's walk is also off on touch.
-- **Projects:** leave out `url` when a project is not online. Never link to `#`.
-- **Scenes:** `src/assets/art/bali-*.webp`, generated with Canva AI (design `DAHe1D-w5GM`).
+- **Story:** Adip waves from his desk, stands up as the page scrolls, steps onto a pedestal and turns into a hologram while his facts appear. At the end he naps next to a pile of parcels until the contact section is in view.
+- **Color** (`src/index.css`): paper `#f5efe6`, ink `#2d2a24`, navy labels `#263c70`, one accent, orange `#ff8400`. The about scene is blue `#002474` with cyan lines. Text on orange is ink, because white on it is only 2.4:1.
+- **Type:** Urbanist for everything you read, its round shapes match the clay models. VT323 for labels and the hologram, as the machine's voice. Both are self-hosted.
+- **Character** (`src/scene/adip.ts`): from Adip's portrait. Cropped dark hair, black sunglasses, brown open-collar shirt, cream trousers. The pixel face (`src/components/Avatar.tsx`) stays as logo and preloader.
+- **Room** (`src/scene/room.ts`): his camera, his portrait on the corkboard, the rice terraces in the frame, a tube chair like the one in the portrait.
+- **Motion:** scroll position drives the scenes (`src/scroll.ts` measures, `src/scene/stage.ts` draws). `prefers-reduced-motion` turns off smooth scrolling, idle movement and transitions. Without WebGL the text stays on flat colors.
+- **Sound** (`src/sound.ts`): off until asked for, synthesized in the browser.
+- **Projects** (`src/projects.ts`): each has a page at `#/project/<slug>` with its own colors. Leave out `url` when a project is not online.

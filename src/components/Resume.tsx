@@ -1,5 +1,6 @@
 import { Download } from "lucide-react";
-import "./Resume.css";
+import Banner from "./Banner";
+import { useReveal } from "../useReveal";
 
 const WORK = [
   {
@@ -44,9 +45,11 @@ const Log = ({ title, items }: { title: string; items: typeof WORK }) => (
       {items.map((item) => (
         <li key={item.place} data-reveal>
           <span className="log-date">{item.date}</span>
-          <h4>{item.title}</h4>
-          <p className="log-place">{item.place}</p>
-          <p>{item.description}</p>
+          <div>
+            <h4>{item.title}</h4>
+            <p className="log-place">{item.place}</p>
+            <p>{item.description}</p>
+          </div>
         </li>
       ))}
     </ol>
@@ -54,18 +57,17 @@ const Log = ({ title, items }: { title: string; items: typeof WORK }) => (
 );
 
 const Resume = () => (
-  <section id="resume" className="section">
-    <div className="resume-head">
-      <h2 data-reveal>so far</h2>
-      <a className="btn" href="/CV-Adip.pdf" target="_blank" rel="noopener noreferrer">
-        download cv
-        <Download size={18} aria-hidden="true" />
-      </a>
+  <section id="resume" className="sheet resume" ref={useReveal<HTMLElement>()} tabIndex={-1}>
+    <div className="sheet-title" data-reveal>
+      <Banner>So far</Banner>
+      <h2>Resume</h2>
     </div>
-    <div className="logs">
-      <Log title="work" items={WORK} />
-      <Log title="education" items={EDUCATION} />
-    </div>
+    <a className="btn" href="/CV-Adip.pdf" target="_blank" rel="noopener noreferrer">
+      Download CV
+      <Download size={18} aria-hidden="true" />
+    </a>
+    <Log title="Work" items={WORK} />
+    <Log title="Education" items={EDUCATION} />
   </section>
 );
 

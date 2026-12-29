@@ -1,7 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
-/** Adds `.in` to each [data-reveal] element the first time it scrolls into view. Styles: reveal.css */
-export function useReveal() {
+/** Adds `.in` to each [data-reveal] element inside the returned ref when it first scrolls into view. */
+export function useReveal<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {
@@ -11,9 +12,10 @@ export function useReveal() {
           io.unobserve(target);
         }
       },
-      { rootMargin: "0px 0px -15% 0px" },
+      { rootMargin: "0px 0px -10% 0px" },
     );
-    document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+    ref.current!.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
+  return ref;
 }

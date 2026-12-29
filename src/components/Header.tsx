@@ -1,18 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Volume2, VolumeX, X } from "lucide-react";
 import Avatar from "./Avatar";
 import { WHATSAPP_URL } from "../links";
-import "./Header.css";
+import { setSound } from "../sound";
 
-const NAV_ITEMS = [
-  { label: "about", href: "#about" },
-  { label: "skills", href: "#skills" },
-  { label: "work", href: "#portfolio" },
-  { label: "resume", href: "#resume" },
-];
+const NAV_ITEMS = ["about", "projects", "resume", "contact"];
 
 const Header = () => {
   const [open, setOpen] = useState(false);
+  const [sound, setSoundOn] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -26,46 +22,49 @@ const Header = () => {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const links = NAV_ITEMS.map(({ label, href }) => (
-    <a key={href} href={href} className="nav-link" onClick={() => setOpen(false)}>
-      {label}
+  const toggleSound = () => {
+    setSound(!sound);
+    setSoundOn(!sound);
+  };
+
+  const links = NAV_ITEMS.map((id) => (
+    <a key={id} href={`#${id}`} className="nav-link" data-for={id} onClick={() => setOpen(false)}>
+      {id}
     </a>
   ));
 
   return (
     <header className="site-header">
-      <div className="header-bar px">
-        <a href="#home" className="logo" onClick={() => setOpen(false)}>
-          <Avatar headOnly className="logo-face" />
-          adip
+      <a href="#hero" className="logo" aria-label="Putu Adip, back to top" onClick={() => setOpen(false)}>
+        <Avatar />
+      </a>
+      <nav className="nav-desktop" aria-label="Main">
+        <span className="nav-pill" aria-hidden="true" />
+        {links}
+      </nav>
+      <div className="header-right">
+        <a className="btn header-cta" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+          Chat on WhatsApp
         </a>
-        <nav className="nav-desktop" aria-label="Main">
-          {links}
-        </nav>
-        <a
-          className="btn btn-green header-cta"
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          chat on whatsapp
-        </a>
+        <button type="button" className="round" aria-pressed={sound} aria-label="Sound" onClick={toggleSound}>
+          {sound ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}
+        </button>
         <button
           ref={menuButton}
           type="button"
-          className="menu-button px"
+          className="round menu-button"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen(!open)}
         >
-          {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
       </div>
-      <nav id="mobile-menu" className="nav-mobile px" aria-label="Mobile" hidden={!open}>
+      <nav id="mobile-menu" className="nav-mobile" aria-label="Mobile" hidden={!open}>
         {links}
-        <a className="btn btn-green" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-          chat on whatsapp
+        <a className="btn" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+          Chat on WhatsApp
         </a>
       </nav>
     </header>
