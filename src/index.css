@@ -1,61 +1,68 @@
 @import "tailwindcss";
+@import "./site.css";
 
 @font-face {
-  font-family: "Jersey 15";
-  src: url("./assets/fonts/jersey-15.woff2") format("woff2");
+  font-family: "Urbanist";
+  src: url("./assets/fonts/urbanist.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Instrument Sans";
-  src: url("./assets/fonts/instrument-sans.woff2") format("woff2");
-  font-weight: 400 600;
+  font-family: "VT323";
+  src: url("./assets/fonts/vt323.woff2") format("woff2");
   font-display: swap;
 }
 
 :root {
-  --paper: #f5f1e4;
-  --paper-2: #ebe5d1;
-  --ink: #1c2431;
-  --ink-soft: #4b5465;
-  --green: #4f7012;
-  --green-dark: #3f5a0e;
-  --sky: #8cc8f5;
+  --paper: #f5efe6;
+  --paper-2: #f1e5d5;
+  --sand: #e9dece;
+  --sand-2: #dfd1bc;
+  --ink: #2d2a24;
+  --ink-soft: #5f5646;
+  --orange: #ff8400;
+  --navy: #263c70;
+  --holo: #002474;
+  --holo-2: #052e87;
+  --cyan: #34bfff;
+  --cyan-text: #e1f5ff;
 
-  --pixel: "Jersey 15", ui-monospace, monospace;
-  --sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --sans: "Urbanist", ui-sans-serif, system-ui, sans-serif;
+  --pixel: "VT323", ui-monospace, monospace;
+  --edge: 16px;
+  --notch: 24px;
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 840px) {
+  :root {
+    --edge: 20px;
+    --notch: 48px;
+  }
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    background: var(--paper);
+  }
+
+  html.locked {
+    overflow: hidden;
   }
 
   body {
-    background: var(--paper);
     color: var(--ink);
-    font: 17px/1.6 var(--sans);
-    accent-color: var(--green);
+    font: 500 17px/1.5 var(--sans);
+    letter-spacing: 0.02em;
   }
 
   h1,
   h2,
-  h3 {
-    font-family: var(--pixel);
-    font-weight: 400;
-    text-wrap: balance;
-  }
-
-  h2 {
-    margin-bottom: 48px;
-    font-size: clamp(48px, 6vw, 80px);
-    line-height: 0.9;
-  }
-
-  h3 {
-    font-size: 30px;
-    line-height: 1;
+  h3,
+  h4 {
+    font-weight: 700;
+    line-height: 1.1;
   }
 
   a,
@@ -64,181 +71,18 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--green);
+    outline: 3px solid var(--ink);
     outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--paper);
+  }
+
+  [tabindex="-1"]:focus {
+    outline: none;
+    box-shadow: none;
   }
 
   ::selection {
     background: var(--ink);
     color: var(--paper);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-}
-
-@layer components {
-  .section {
-    width: min(1176px, 100% - 32px);
-    margin-inline: auto;
-    padding-block: clamp(72px, 10vw, 128px);
-  }
-
-  .section + .section {
-    padding-top: 0;
-  }
-
-  /* Stair-stepped pixel corners. The two layers sit behind the content, so focus
-     outlines are not clipped. Set --fill, --line, --bw and --s to vary it. */
-  .px,
-  .btn {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .px::before,
-  .px::after,
-  .btn::before,
-  .btn::after {
-    --c: var(--s, 4px);
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--line, var(--ink));
-    clip-path: polygon(
-      0 calc(var(--c) * 2),
-      var(--c) calc(var(--c) * 2),
-      var(--c) var(--c),
-      calc(var(--c) * 2) var(--c),
-      calc(var(--c) * 2) 0,
-      calc(100% - var(--c) * 2) 0,
-      calc(100% - var(--c) * 2) var(--c),
-      calc(100% - var(--c)) var(--c),
-      calc(100% - var(--c)) calc(var(--c) * 2),
-      100% calc(var(--c) * 2),
-      100% calc(100% - var(--c) * 2),
-      calc(100% - var(--c)) calc(100% - var(--c) * 2),
-      calc(100% - var(--c)) calc(100% - var(--c)),
-      calc(100% - var(--c) * 2) calc(100% - var(--c)),
-      calc(100% - var(--c) * 2) 100%,
-      calc(var(--c) * 2) 100%,
-      calc(var(--c) * 2) calc(100% - var(--c)),
-      var(--c) calc(100% - var(--c)),
-      var(--c) calc(100% - var(--c) * 2),
-      0 calc(100% - var(--c) * 2)
-    );
-  }
-
-  .px::after,
-  .btn::after {
-    inset: var(--bw, 3px);
-    background: var(--fill, var(--paper));
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 52px;
-    padding: 4px 24px;
-    font: 24px/1 var(--pixel);
-    white-space: nowrap;
-  }
-
-  .btn:hover {
-    --fill: var(--paper-2);
-  }
-
-  .btn:active {
-    transform: translateY(2px);
-  }
-
-  .btn-ink {
-    --fill: var(--ink);
-    color: var(--paper);
-  }
-
-  .btn-ink:hover {
-    --fill: #323d50;
-  }
-
-  .btn-green {
-    --fill: var(--green);
-    color: var(--paper);
-  }
-
-  .btn-green:hover {
-    --fill: var(--green-dark);
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-  }
-
-  .chip {
-    --s: 2px;
-    --bw: 2px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 36px;
-    padding: 4px 12px;
-    font: 21px/1 var(--pixel);
-  }
-
-  .chip strong {
-    color: var(--green);
-    font-weight: 400;
-  }
-
-  .scene {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 100%;
-  }
-
-  /* pixels of page colour that dissolve a scene into the page */
-  .dither {
-    position: absolute;
-    inset-inline: 0;
-    height: 48px;
-    background: url("./assets/art/dither.svg") 0 0 / 16px 48px repeat-x;
-    pointer-events: none;
-  }
-
-  .dither-bottom {
-    bottom: 0;
-  }
-
-  .dither-top {
-    top: 0;
-    transform: scaleY(-1);
-  }
-
-  .skip-link {
-    position: fixed;
-    top: 8px;
-    left: 8px;
-    z-index: 20;
-    padding: 12px 16px;
-    background: var(--ink);
-    color: var(--paper);
-    transform: translateY(-200%);
-  }
-
-  .skip-link:focus {
-    transform: none;
   }
 }

@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 const PALETTE: Record<string, string> = {
   k: "#17181d", // hair
   s: "#c98d61", // skin
@@ -5,11 +7,6 @@ const PALETTE: Record<string, string> = {
   g: "#0b0e14", // sunglasses
   w: "#8fa3bd", // lens glint
   m: "#8a4f38", // mouth
-  b: "#54433a", // shirt
-  n: "#392c25", // shirt shade
-  p: "#f1ead9", // trousers
-  q: "#cbc1a8", // trousers shade
-  o: "#1c2431", // shoes
 };
 
 const HEAD = [
@@ -27,46 +24,17 @@ const HEAD = [
   "....ssmmmmss....",
 ];
 
-const BODY = [
-  "......dddd......",
-  "...bbbnssnbbb...",
-  "..bbbbbnnbbbbb..",
-  "..bbbbbbnbbbbb..",
-  "..bnbbbbnbnnnb..",
-  "..bnbbbbnbbbnb..",
-  "..snbbbbnbbbns..",
-  "..s.bbbbbbbb.s..",
-  "....pppppppp....",
-  "....pppqqppp....",
-];
-
-const LEGS = {
-  stand: ["....ppp..ppp....", "....ppp..ppp....", "....ooo..ooo...."],
-  left: ["....ppp..ppp....", "....ooo..ppp....", ".........ooo...."],
-  right: ["....ppp..ppp....", "....ppp..ooo....", "....ooo........."],
-};
-
-export type Pose = keyof typeof LEGS;
-
-/** Pixel portrait. `headOnly` is the small version used next to the logo. */
-export default function Avatar({
-  pose = "stand",
-  headOnly = false,
-  className,
-}: {
-  pose?: Pose;
-  headOnly?: boolean;
-  className?: string;
-}) {
-  const rows = headOnly ? HEAD : [...HEAD, ...BODY, ...LEGS[pose]];
+/** Pixel portrait for the logo and the preloader. */
+export default function Avatar({ className, style }: { className?: string; style?: CSSProperties }) {
   return (
     <svg
       className={className}
-      viewBox={`0 0 16 ${rows.length}`}
+      style={style}
+      viewBox={`0 0 16 ${HEAD.length}`}
       shapeRendering="crispEdges"
       aria-hidden="true"
     >
-      {rows.flatMap((row, y) =>
+      {HEAD.flatMap((row, y) =>
         [...row].map((c, x) =>
           c === "." ? null : (
             <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={PALETTE[c]} />
