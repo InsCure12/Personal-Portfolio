@@ -35,6 +35,7 @@ export function startScroll(onFrame: (view: View, now: number) => void) {
   const root = document.documentElement;
   const intro = document.getElementById("intro")!;
   const contact = document.getElementById("contact")!;
+  const stage = document.querySelector(".stage")!;
   const counter = document.getElementById("scan-count")!;
   const marks = SECTIONS.map((id) => document.getElementById(id)!);
 
@@ -56,12 +57,20 @@ export function startScroll(onFrame: (view: View, now: number) => void) {
   };
   document.addEventListener("click", onClick);
 
+  // writing an unchanged value still makes the browser restyle the page
+  const written: Record<string, string> = {};
+  const write = (key: string, value: string, apply: (value: string) => void) => {
+    if (written[key] !== value) apply((written[key] = value));
+  };
+
   let frame = 0;
   const loop = (now: number) => {
     frame = requestAnimationFrame(loop);
     lenis?.raf(now);
 
-    const vh = window.innerHeight;
+    // all reads come before the writes. Not innerHeight: that changes while a phone hides its address bar
+    const vh = stage.clientHeight;
+    const vw = root.clientWidth;
     const y = window.scrollY;
     const introEnd = intro.offsetHeight - vh;
     const contactTop = contact.getBoundingClientRect().top;
@@ -69,14 +78,14 @@ export function startScroll(onFrame: (view: View, now: number) => void) {
     const scan = clamp((y - vh * 0.75) / (introEnd - vh * 0.95));
 
     const past = marks.filter((el) => el.getBoundingClientRect().top <= vh * 0.45).length;
-    root.dataset.section = SECTIONS[past - 1] ?? "home";
-    root.dataset.theme = y > vh * 0.96 && y < introEnd + vh - 48 ? "holo" : "paper";
-    root.dataset.panels = String([0.1, 0.38, 0.68].filter((at) => scan > at).length);
-    root.style.setProperty("--leave", leaveDesk.toFixed(4));
-    root.style.setProperty("--scan", scan.toFixed(4));
-    counter.textContent = String(Math.round(scan * 100)).padStart(3, "0");
+    write("section", SECTIONS[past - 1] ?? "home", (v) => (root.dataset.section = v));
+    write("theme", y > vh * 0.96 && y < introEnd + vh - 48 ? "holo" : "paper", (v) => (root.dataset.theme = v));
+    write("panels", String([0.1, 0.38, 0.68].filter((at) => scan > at).length), (v) => (root.dataset.panels = v));
+    write("leave", leaveDesk.toFixed(4), (v) => intro.style.setProperty("--leave", v));
+    write("scan", scan.toFixed(4), (v) => intro.style.setProperty("--scan", v));
+    write("count", String(Math.round(scan * 100)).padStart(3, "0"), (v) => (counter.textContent = v));
 
-    onFrame({ y, vw: root.clientWidth, vh, leaveDesk, scan, push: Math.max(0, y - introEnd), contactTop }, now);
+    onFrame({ y, vw, vh, leaveDesk, scan, push: Math.max(0, y - introEnd), contactTop }, now);
   };
   frame = requestAnimationFrame(loop);
 

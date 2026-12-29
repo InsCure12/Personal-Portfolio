@@ -51,7 +51,7 @@ export function createRoom(manager: THREE.LoadingManager) {
     t.colorSpace = THREE.SRGBColorSpace;
     return t;
   };
-  lights(scene, [-3.2, 7.5, 5.5], 5);
+  const { shadow } = lights(scene, [-3.2, 7.5, 5.5], 5, true);
 
   const white = clay("#fbf9f5", 0.6);
   const wood = clay("#c9964f");
@@ -250,8 +250,12 @@ export function createRoom(manager: THREE.LoadingManager) {
   });
 
   return {
-    scene, chair,
-    update(time: number, music: boolean) {
+    scene,
+    update(time: number, music: boolean, chairYaw: number) {
+      if (chair.rotation.y !== chairYaw) {
+        chair.rotation.y = chairYaw;
+        shadow.needsUpdate = true;
+      }
       leaves.forEach((l, i) => (l.rotation.z = Math.sin(time * 0.9 + i * 1.7) * 0.03));
       cone.scale.setScalar(music ? 1 + Math.abs(Math.sin(time * 4)) * 0.12 : 1);
       notes.forEach((n, i) => {
